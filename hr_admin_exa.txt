@@ -1,0 +1,70 @@
+-- A) Necesito que devuelvas todos los departamentos y sus empleados del esquema 
+-- HR INCLUYENDO LOS DEPARTAMENTOS SIN EMPLEADOS (department_id is null).
+SELECT
+    d.department_name,
+    e.first_name
+    || ', '
+    || e.last_name "EMPLEADOS"
+FROM
+    employees   e
+    LEFT OUTER JOIN departments d ON e.department_id = d.department_id;
+
+-- B) Necesito una query que devuelva los id de los departamentos con más de 10 empleados.
+
+SELECT
+    department_id
+FROM
+    employees
+GROUP BY
+    department_id
+HAVING
+    COUNT(*) > 10;
+
+-- C) Actualizar el sueldo en un 6% de todos los empleados que trabajen en el departamento IT_PROG.
+
+UPDATE employees
+SET
+    salary = salary + ( salary * 0.06 )
+WHERE
+    job_id = 'IT_PROG';
+
+-- D) Generar un listado con el nombre, el apellido, el salario y el n° de departamento
+-- de los empleados que tengan el mismo cargo que William Smith ordenados por apellido.
+SELECT
+    last_name || ', ' ||
+    first_name "APELLIDO Y NOMBRE ",
+    salary,
+    department_id
+FROM
+    employees
+WHERE
+    job_id = (SELECT
+    job_id
+FROM
+    employees
+WHERE
+        upper(first_name) = 'WILLIAM'
+    AND upper(last_name) = 'SMITH')
+ORDER BY
+    last_name;
+
+/*SELECT
+    LISTAGG('Nombre completo: ' || first_name
+            || ' '
+            || last_name
+            || ', Salario: $' || salary, ' - ') WITHIN GROUP(
+    ORDER BY
+        last_name
+    ) list_employees
+FROM
+    employees
+WHERE
+    job_id = (
+        SELECT
+            job_id
+        FROM
+            employees
+        WHERE
+                upper(first_name) = 'WILLIAM'
+            AND upper(last_name) = 'SMITH'
+    );*/
